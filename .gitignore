@@ -1,0 +1,43 @@
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+
+# Local environment and secrets
+.env
+*.pem
+*.key
+*.crt
+
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+*.tfstate.backup
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# IDEs and editors
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker and runtime
+postgres-data/
+tmp/

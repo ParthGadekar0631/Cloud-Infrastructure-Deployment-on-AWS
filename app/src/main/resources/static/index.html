@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CloudTask Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="shell">
+    <section class="header">
+        <div>
+            <p class="eyebrow">AWS Deployment Console</p>
+            <h1>CloudTask Manager</h1>
+        </div>
+        <div id="health" class="health">Checking API...</div>
+    </section>
+
+    <section class="panel">
+        <h2>Create deployment task</h2>
+        <form id="task-form" class="task-form">
+            <input name="title" placeholder="Title" required maxlength="120">
+            <input name="owner" placeholder="Owner" required maxlength="80">
+            <select name="environment" required>
+                <option value="dev">dev</option>
+                <option value="staging">staging</option>
+                <option value="production">production</option>
+            </select>
+            <select name="status" required>
+                <option value="pending">pending</option>
+                <option value="in_progress">in_progress</option>
+                <option value="deployed">deployed</option>
+                <option value="failed">failed</option>
+                <option value="rollback_required">rollback_required</option>
+            </select>
+            <select name="priority" required>
+                <option value="low">low</option>
+                <option value="medium">medium</option>
+                <option value="high">high</option>
+                <option value="critical">critical</option>
+            </select>
+            <textarea name="description" placeholder="Deployment notes" required maxlength="1000"></textarea>
+            <button type="submit">Create task</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="toolbar">
+            <h2>Deployment tasks</h2>
+            <button id="refresh" type="button">Refresh</button>
+        </div>
+        <div id="tasks" class="task-grid"></div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
